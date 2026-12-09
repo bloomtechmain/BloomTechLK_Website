@@ -141,7 +141,7 @@ export const seoConfigs: Record<string, SEOConfig> = {
   },
   refundPolicy: {
     title: 'Refund Policy - BloomTech.lk',
-    description: 'BloomTech.lk refund policy — returns, refunds, exchanges, non-returnable items and processing times for products and services purchased online.',
+    description: 'When BloomTech (PVT) Ltd refunds fees for subscriptions, custom software and hardware, how to cancel, and how refunds are paid, in line with our Terms and Conditions.',
     canonical: `${baseUrl}/refund-policy/`,
     ogImage: defaultOGImage,
     ogType: 'website'

@@ -23,67 +23,77 @@ export interface Policy {
   doc?: LegalDoc;
 }
 
-export const POLICY_LAST_UPDATED = '20 October 2026';
+export const POLICY_LAST_UPDATED = '9 December 2026';
 
 export const policies: Record<string, Policy> = {
   refund: {
     slug: 'refund-policy',
     seoKey: 'refundPolicy',
     title: 'Refund Policy',
-    intro: 'Thank you for choosing BloomTech.lk. We value your satisfaction and strive to provide you with the best possible experience when purchasing our products and services online. If, for any reason, you are not completely satisfied with your purchase, we are here to help.',
+    intro: 'This Refund Policy explains when BloomTech (PVT) Ltd refunds fees for its products and services, including BloomSwift POS, BloomAudit, Suwela Medical Hub, custom software and hardware. It summarizes the refund rules in our Terms and Conditions. If this policy and the Terms and Conditions differ, the Terms and Conditions apply.',
     sections: [
       {
-        heading: 'Returns',
-        paragraphs: [
-          'We accept returns of physical hardware (such as POS terminals, printers, scanners and networking equipment) within 14 days from the date of delivery. To be eligible for a return, your item must be unused and in the same condition that you received it. It must also be in the original packaging.',
-          'Software subscriptions (such as BloomSwift POS, BloomAudit and BloomLTO) may be cancelled within 7 days of the initial purchase for a full refund of the first billing period, provided the service has not been substantially used.',
-        ],
-      },
-      {
-        heading: 'Refunds',
-        paragraphs: [
-          'Once we receive your return and inspect the item, or review your cancellation request, we will notify you of the status of your refund. If your refund is approved, we will initiate a refund to your original method of payment. Please note that the refund amount will exclude any shipping or delivery charges incurred during the initial purchase.',
-        ],
-      },
-      {
-        heading: 'Exchanges',
-        paragraphs: [
-          'If you would like to exchange a hardware item for a different model or specification, or change your subscription plan, please contact our customer support team within 14 days of receiving your order. We will provide you with further instructions on how to proceed with the exchange.',
-        ],
-      },
-      {
-        heading: 'Non-Returnable Items',
-        paragraphs: ['Certain items and services are non-returnable and non-refundable. These include:'],
+        heading: 'When we give refunds',
+        paragraphs: ['Fees are non-refundable, except in these cases (Terms, Clause 6.10):'],
         list: [
-          'Gift cards and prepaid vouchers',
-          'Downloadable software products and licence keys once delivered or activated',
-          'Personalized or custom-made items, including custom software development, website design and other bespoke project work already delivered or in progress',
-          'Consulting, installation, training and other professional services already performed',
-          'Subscription periods that have already elapsed',
+          'We make a material change to the Terms and you end your subscription before it takes effect: we refund prepaid fees for the unused days (Clause 3.4).',
+          'We end a subscription service for our convenience, including when we discontinue a product, with at least ninety (90) days\' written notice: we refund prepaid fees for the unused days (Clause 20.2).',
+          'You end the contract because of our material breach that we have not remedied within thirty (30) days of your written notice: we refund prepaid fees for the unused days (Clause 20.3).',
+          'A paid subscription service does not perform as warranted and we cannot correct it within thirty (30) days of your written notice: you may end the subscription and we refund prepaid fees for the unused days (Clause 21.4).',
+          'A force majeure event prevents a service for more than thirty (30) consecutive days and either party ends it: we refund prepaid fees for the unused days (Clause 25.3).',
+          'Any refund that the law requires and that cannot be excluded by contract (Clauses 6.10 and 21.7).',
         ],
       },
       {
-        heading: 'Damaged or Defective Items',
+        heading: 'Cancelling a subscription',
         paragraphs: [
-          'In the unfortunate event that your item arrives damaged or defective, please contact us immediately. We will arrange for a replacement or issue a refund, depending on your preference and product availability.',
+          'You can cancel a subscription at any time from your account\'s billing settings or by written notice. Cancellation takes effect at the end of the current subscription term, and you keep access until then. Fees already paid or committed for that term are not refunded, except in the cases above (Clause 5.5).',
+          'Subscriptions renew automatically. To stop a renewal, give notice at least one (1) day before the renewal date for monthly plans, or at least thirty (30) days before for annual plans (Clause 5.4).',
+          'A downgrade takes effect at the start of the next subscription term and does not create a refund for the current term (Clause 5.6).',
         ],
       },
       {
-        heading: 'Return Shipping',
+        heading: 'Free trials',
         paragraphs: [
-          'You will be responsible for paying the shipping costs for returning your item unless the return is due to our error (e.g., wrong item shipped, defective product). In such cases, we will arrange the collection of the item at no cost to you.',
+          'A free trial lasts for the period stated when it starts, or fourteen (14) days if no period is stated. At the end of the trial, the account converts to the paid plan you selected, or is suspended if you did not select one. Cancel before the trial ends if you do not want to be charged (Clause 5.7).',
         ],
       },
       {
-        heading: 'Processing Time',
+        heading: 'Service credits',
         paragraphs: [
-          'Refunds and exchanges will be processed within 7 business days after we receive your returned item or approve your cancellation. Please note that it may take additional time for the refund to appear in your account, depending on your bank or payment provider.',
+          'If a paid subscription service falls below the availability commitment in Schedule A of the Terms, you receive service credits. Credits are applied against future invoices and are not paid in cash, unless the contract has ended (Clause 6.10 and Schedule A).',
+        ],
+      },
+      {
+        heading: 'Custom software and project work',
+        paragraphs: [
+          'You may end a Statement of Work for convenience with fourteen (14) days\' written notice. You then pay for milestones already accepted, the work done on the current milestone up to the termination date, and any non-cancellable third-party costs we have incurred. The deposit is non-refundable to the extent it covers those amounts (Clause 20.4).',
+          'For ninety (90) days after acceptance of the final deliverable, we correct any defect you report in writing at no extra charge (Clause 10.7).',
+        ],
+      },
+      {
+        heading: 'Hardware',
+        paragraphs: [
+          'Unless your order form states that BloomTech gives its own hardware warranty, printers, scanners, cash drawers, tablets, card terminals and other hardware are covered by their manufacturer\'s warranty, which we pass on to you. We are not responsible for hardware damaged by power surges, liquids, drops, or use contrary to the manufacturer\'s instructions (Clause 14.3).',
+          'Your rights as a consumer under the Consumer Affairs Authority Act, No. 9 of 2003, and any other law that cannot be excluded by contract are not affected (Clause 21.7).',
+        ],
+      },
+      {
+        heading: 'Payments taken through BloomSwift POS',
+        paragraphs: [
+          'BloomSwift POS is not a payment provider. Refunds to cardholders for sales a business makes through BloomSwift POS are a matter between that business, its customer and its payment provider (Clauses 14.2 and 14.7).',
+        ],
+      },
+      {
+        heading: 'How refunds are paid',
+        paragraphs: [
+          'Refunds are paid within thirty (30) days by the original payment method, or by bank transfer where that is not possible, less any amounts you owe BloomTech (Clause 6.10). Your bank or card issuer may take extra time to show the refund in your account.',
         ],
       },
       {
         heading: 'Contact Us',
         paragraphs: [
-          'If you have any questions or concerns regarding our refund policy, please contact our customer support team. We are here to assist you and ensure your experience with us is enjoyable and hassle-free.',
+          'To ask for a refund or cancel a service, or if you have questions about this policy, contact us using the details on this page. Please include your account or invoice number.',
         ],
       },
     ],
