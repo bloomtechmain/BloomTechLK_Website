@@ -25,8 +25,8 @@ const LinkTo = ({ href, children }: { href: string; children: ReactNode }) => {
   return <a href={href} target="_blank" rel="noopener noreferrer" className={linkCls}>{children}</a>;
 };
 
-// Bare emails, https URLs and our own legal-page addresses in plain text become links
-const AUTO = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(https?:\/\/[^\s,;)]*[^\s,;).])|((?:www\.)?bloomtech\.lk\/(?:terms|privacy-policy)\b)/gi;
+// Bare emails, https URLs, our own legal-page addresses and our product sites in plain text become links
+const AUTO = /([\w.+-]+@[\w-]+(?:\.[\w-]+)+)|(https?:\/\/[^\s,;)]*[^\s,;).])|((?:www\.)?bloomtech\.lk\/(?:terms|privacy-policy)\b)|(\b(?:bloomswiftpos\.com|suwela\.com)\b)/gi;
 
 const autoLink = (text: string, key: string): ReactNode[] => {
   const out: ReactNode[] = [];
@@ -34,8 +34,9 @@ const autoLink = (text: string, key: string): ReactNode[] => {
   for (const m of text.matchAll(AUTO)) {
     const i = m.index ?? 0;
     if (i > last) out.push(text.slice(last, i));
-    const [whole, email] = m;
-    out.push(<LinkTo key={`${key}-${i}`} href={email ? `mailto:${email}` : whole}>{whole}</LinkTo>);
+    const [whole, email, , , product] = m;
+    const href = email ? `mailto:${email}` : product ? `https://${product.toLowerCase()}` : whole;
+    out.push(<LinkTo key={`${key}-${i}`} href={href}>{whole}</LinkTo>);
     last = i + whole.length;
   }
   if (last < text.length) out.push(text.slice(last));
