@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, User, Mail, Building2, Briefcase, MessageSquare, Send, Check, Phone } from 'lucide-react';
 import { sendInquiryEmail } from '../utils/emailjs';
 import { fieldCls } from './kit';
+import { FormConsentNote } from './Consent';
 
 interface ExpertFormModalProps {
   isOpen: boolean;
@@ -227,6 +228,8 @@ const ExpertFormModal: React.FC<ExpertFormModalProps> = ({ isOpen, onClose, serv
                         </>
                       )}
                     </button>
+
+                    <FormConsentNote />
 
                     <p className="text-center font-mono text-[11px] font-bold uppercase tracking-widest text-gray-400 pt-2">
                       Secure connection via BloomTech Analytics Engine

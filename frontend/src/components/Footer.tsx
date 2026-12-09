@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Facebook, Instagram, Twitter, Linkedin, Phone, Mail, MapPin, Network, Layout, MessageCircle } from 'lucide-react';
 import { socialMedia } from '../utils/seoConfig';
+import { openCookieSettings } from './Consent';
 
 const linkCls = 'text-white/60 hover:text-white transition-colors';
 const headCls = 'font-mono text-[11px] font-bold uppercase tracking-widest text-white/40 mb-6';
@@ -111,6 +112,10 @@ const Footer = () => {
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center w-full gap-6">
           <div className="flex flex-wrap gap-6 font-mono text-[11px] font-bold uppercase tracking-widest text-white/40 items-center">
             <span>© 2026 BloomTech.lk</span>
+            <span>BloomTech (PVT) Ltd</span>
+            <Link to="/privacy-policy" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to="/terms-and-conditions" className="hover:text-white transition-colors">Terms and Conditions</Link>
+            <button type="button" onClick={openCookieSettings} className="font-bold uppercase tracking-widest hover:text-white transition-colors">Cookie settings</button>
             <a
               href="https://bloomtech.lk"
               target="_blank"

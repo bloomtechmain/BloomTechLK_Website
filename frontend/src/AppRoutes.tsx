@@ -1,5 +1,6 @@
 import { Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
+import { CookieBanner } from './components/Consent';
 
 // Direct imports for SSR compatibility
 import Home from './pages/Home';
@@ -30,6 +31,7 @@ function AppRoutes() {
         ))}
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <CookieBanner />
     </div>
   );
 }

@@ -6,13 +6,32 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-BKD8VCQ1DW"></script>
+    <!-- Google Analytics (GA4) and Meta Pixel: loaded only after the visitor accepts cookies
+         (Terms 11.13). The cookie banner calls btLoadTracking() on Accept. -->
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-BKD8VCQ1DW');
+      window.btLoadTracking = function () {
+        if (window.btTrackingLoaded) return;
+        window.btTrackingLoaded = true;
+        var g = document.createElement('script');
+        g.async = true;
+        g.src = 'https://www.googletagmanager.com/gtag/js?id=G-BKD8VCQ1DW';
+        document.head.appendChild(g);
+        gtag('js', new Date());
+        gtag('config', 'G-BKD8VCQ1DW');
+        !function(f,b,e,v,n,t,s)
+        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+        n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];
+        s.parentNode.insertBefore(t,s)}(window, document,'script',
+        'https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', '714743838367145');
+        fbq('track', 'PageView');
+      };
+      try { if (localStorage.getItem('bt-cookie-consent') === 'accepted') window.btLoadTracking(); } catch (e) {}
     </script>
     
     <!-- Resource Hints for Performance -->
@@ -23,20 +42,6 @@
     <link rel="dns-prefetch" href="https://www.google-analytics.com" />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
     
-    <!-- Meta Pixel Code -->
-    <script>
-    !function(f,b,e,v,n,t,s)
-    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-    n.queue=[];t=b.createElement(e);t.async=!0;
-    t.src=v;s=b.getElementsByTagName(e)[0];
-    s.parentNode.insertBefore(t,s)}(window, document,'script',
-    'https://connect.facebook.net/en_US/fbevents.js');
-    fbq('init', '714743838367145');
-    fbq('track', 'PageView');
-    </script>
-    <!-- End Meta Pixel Code -->
     
     <!-- Preload Critical Assets -->
     <link rel="preload" as="image" href="/bloomtech-logo.png" />
@@ -47,8 +52,6 @@
     <title>BloomTech.lk — Sri Lanka's Premier Technology Partner</title>
   </head>
   <body>
-    <!-- Meta Pixel noscript fallback -->
-    <noscript><img height="1" width="1" class="tracking-pixel" src="https://www.facebook.com/tr?id=714743838367145&ev=PageView&noscript=1" /></noscript>
     
     <div id="root"><!--app-html--></div>
     <script type="module" src="/src/entry-client.tsx"></script>

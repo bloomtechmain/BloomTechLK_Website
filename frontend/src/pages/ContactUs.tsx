@@ -7,6 +7,7 @@ import { seoConfigs, socialMedia } from '../utils/seoConfig';
 import { sendInquiryEmail } from '../utils/emailjs';
 import { PageHero, Section, Eyebrow, fade, fieldCls, labelCls, GUTTER } from '../components/kit';
 import { photos } from '../components/photos';
+import { FormConsentNote } from '../components/Consent';
 
 const ContactUs = () => {
   const [formData, setFormData] = useState({
@@ -349,6 +350,7 @@ const ContactUs = () => {
                     </>
                   )}
                 </button>
+                <FormConsentNote />
               </form>
             )}
           </motion.div>
