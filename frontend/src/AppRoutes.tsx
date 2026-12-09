@@ -15,7 +15,7 @@ import { policies } from './data/policiesData';
 
 function AppRoutes() {
   return (
-    <div className="selection:bg-[#ff6b00] selection:text-white font-sans overflow-x-hidden">
+    <div className="selection:bg-[#ff6b00] selection:text-white font-sans overflow-x-clip">
       <Navbar />
       <Routes>
         <Route path="/" element={<Home />} />

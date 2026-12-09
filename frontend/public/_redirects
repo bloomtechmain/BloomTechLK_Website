@@ -1,2 +1,5 @@
 # Cloudflare Pages redirects
 # Every page is prerendered, so there is no SPA fallback: unknown URLs get 404.html with a 404 status
+
+/terms /terms-and-conditions/ 301
+/terms/ /terms-and-conditions/ 301
